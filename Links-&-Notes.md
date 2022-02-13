@@ -81,7 +81,7 @@ This string is shown in the keyboard list in language options in the Settings ap
 ![screenshot](https://user-images.githubusercontent.com/2812673/153757692-a6268644-7c90-4b8e-b4d4-7135860462f3.png)
 
 ### Touch-optimized layouts
-The on-screen keyboard ships with [touch-optimized layouts](https://stackoverflow.com/questions/51121163/creating-a-custom-touch-keyboard-layout-for-windows-10-1803-and-onward) based on the physical keyboard layouts. It seems that these are implemented in `TipRes.dll` (e.g. `C:\Windows\WinSxS\amd64_microsoft-windows-tabletpc-inputpanel_31bf3856ad364e35_10.0.22000.65_none_f3a35be8937453f0\TipRes.dll`). The mappings from physical layouts to on-screen layouts appears to be an XML structure stored in the `KEYBOARDLIST` HTML resource, and works somewhat like this:
+The on-screen keyboard ships with [touch-optimized layouts](https://stackoverflow.com/questions/51121163/creating-a-custom-touch-keyboard-layout-for-windows-10-1803-and-onward) based on the physical keyboard layouts. It seems that these are implemented in `TipRes.dll` (e.g. `C:\Windows\WinSxS\amd64_microsoft-windows-tabletpc-inputpanel_31bf3856ad364e35_10.0.22000.65_none_f3a35be8937453f0\TipRes.dll`). The list of mappings from physical layouts to on-screen layouts is an XML structure stored in the `KEYBOARDLIST` HTML resource, and works somewhat like this:
 
 1. Each layout has an ID, and each **Layout** ID is mapped to a **Group** ID. Multiple layout IDs might be mapped to the same Group ID.
   * For layouts with registry subkey names which match the `0000****` mask, the ID is that subkey name, but truncated to the last 4 characters (e.g. subkey name `00000427` (Lithuanian IBM layout) becomes ID `0427`).
