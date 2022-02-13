@@ -66,7 +66,7 @@ As can also be seen in the screenshot, subkey names for custom layouts registere
 `Layout Id` values for custom layouts start with `00c0` and are increased for each layout. I haven't checked though if this is just the first available id, or some predetermined value. For what it's worth, some stock layouts also have Id's in `00C*` range
 
 ## Windows 8-10-11 notes
-Begginning with at least Windows 8, stock Windows keyboard layouts spot additional functionality. Sadly, neither the MSKLC-generated layouts, nor any Microsoft examples or other open-source layouts seem to have found a way to support them yet (at least I'm not aware of that). I've noticed at least three such new features so far. Below are my findings about them.
+Begginning with at least Windows 8, stock Windows keyboard layouts spot additional functionality. Sadly, neither the MSKLC-generated layouts, nor any Microsoft examples or other open-source layouts seem to support them yet (at least I'm not aware of that). I've noticed at least three such new features so far. Below are my findings about them.
 
 ### Abbreviated layout name
 This refers to two to four characters, shown in the keyboard switcher/indicator when more than one layout is enabled for a particular language (e.g. `DV`, `DVR`, `DVL` for the three different English Dvorak layouts or `LT`, `LTI`, `LTS` for the three Lithuanian layouts).
