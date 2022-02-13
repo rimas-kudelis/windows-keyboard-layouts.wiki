@@ -46,3 +46,33 @@ I tried to organize them somewhat, but essentially they're just a dump of the li
   * [John Robbins' blog post](https://web.archive.org/web/20100408060142/http://www.wintellect.com/CS/blogs/jrobbins/archive/2009/02/27/creating-a-bootstrap-loader-with-wix-3-0.aspx) (references some really old version of WiX; the process doesn't really work with its latest versions).
   * [StackOverflow thread about showing original MSI dialogs when using the bootstrapper](https://stackoverflow.com/questions/17374234/wix-how-do-i-get-the-msis-dialogs-to-show-when-wrapped-in-burn-exe).
   * [Heiswayi Nrird's blog post](https://heiswayi.nrird.com/installer-bootstrapping-with-burn).
+
+## Windows 8-10-11 notes
+Begginning with at least Windows 8, stock Windows keyboard layouts spot additional functionality. Sadly, neither the MSKLC-generated layouts, nor any Microsoft examples or other open-source layouts seem to have found a way to support them yet. I've noticed at least three such new features so far.
+
+### Abbreviated layout name
+1. Two to four characters, shown in the keyboard switcher/indicator when more than one layout is enabled for a single language (e.g. `DV`, `DVR`, `DVL` for the three different English Dvorak layouts or `LT`, `LTI`, `LTS` for the three Lithuanian layouts).
+
+I found all of these strings in `C:\Windows\System32\en-US\InputSwitch.dll.mui`, so `InputSwitch.dll` is the actual library that provides them, but it is not documented and only has two (seemingly generic) exported functions.
+
+### The QWERTY/AZERTY/* indicator
+This string is shown in the keyboard list in language options in the Settings app. Here's a (stolen) screenshot from Win8, but same indicator is also visible in Win 11. I haven't found where these strings are even stored yet:
+
+![screenshot](https://user-images.githubusercontent.com/2812673/153757692-a6268644-7c90-4b8e-b4d4-7135860462f3.png)
+
+### Touch-optimized layouts
+The on-screen keyboard ships with [touch-optimized layouts](https://stackoverflow.com/questions/51121163/creating-a-custom-touch-keyboard-layout-for-windows-10-1803-and-onward) based on the physical keyboard layouts. It seems that these are implemented in `TipRes.dll` (e.g. `C:\Windows\WinSxS\amd64_microsoft-windows-tabletpc-inputpanel_31bf3856ad364e35_10.0.22000.65_none_f3a35be8937453f0\TipRes.dll`). The mappings from physical layouts to on-screen layouts appears to be an XML structure stored in the `KEYBOARDLIST` HTML resource, and works somewhat like this:
+
+0. All layouts are registered as subkeys under `HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Keyboard Layouts\` (this was always the case, that's how they are registered in the system in the first place).
+1. Each layout has an ID, and each **Layout** ID is mapped to a **Group** ID. Multiple layout IDs might be mapped to the same Group ID.
+  * For layouts with registry subkey names lower than `00010000`, the ID is that subkey name, but truncated to 4 characters (e.g. subkey name `00000427` (Lithuanian IBM layout) becomes ID `0427`).
+  * For layouts with registry subkey names beginning with 00010000, the ID is the value of `Layout Id` string value plus `F000` to it (e.g., the layout registered as `00010427` (Lithuanian) stores a `Layout Id` string value `0027` and is mapped as `F027`).
+2. Each Group specifies several Views (typically three, but CJK groups have more) via `View` child elements. 
+  * Each View element has `Type`, `Layout` and `Data` attributes.
+  * `Type` is a string, probably one of several constants, which map to an icon or something like that.
+  * `Layout` is a string which references a different HTML/XML resource within the same `TipRes.dll` file. Each such Layout resource describes how keys are laid out on the on-screen keyboard.
+  * `Data` is also a string which references a different HTML/XML resource within the same `TipRes.dll` file. Each such resource describes what characters each key described in `Layout` will input in each relevant shift state, as well as which keys have which pop-up characters (if any).
+
+This kinda makes me wonder why all of this XML-based configuration was embedded in the DLL instead of being stored as plain XML files (with the ability to add new files to the set or even modify existing ones after disabling SFC).
+
+Anyways, if I install my ltenh layout, it gets a "high" subkey name and a `Layout Id` of `00c0`. There's no mapping for a layout with an ID of `F0C0` in `TipRes.dll`, so I guess that's why my layout doesn't get additional layouts of the on-screen keyboard. I tried changing the `Layout Id` to `0027`, to match the original Lithuanian layout, but then my layout refused not work at all, so I reverted that change. Still, the fact that that string is added in the registry AND exists in `KbdMsi.dll` is another proof that Microsoft must have silently updated MSKLC 1.4 at some point.
