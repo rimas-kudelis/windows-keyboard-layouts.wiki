@@ -24,3 +24,5 @@ Just like [Igor Levicki](https://levicki.net/articles/2006/09/29/HOWTO_Build_key
   c:\PROGRA~2\MICROS~1.4\bin\i386\rc.exe  -r -ic:\PROGRA~2\MICROS~1.4\inc -DSTD_CALL -DCONDITION_HANDLING=1 -DNT_UP=1 -DNT_INST=0 -DWIN32=100 -D_NT1X_=100 -DWINNT=1 -D_WIN32_WINNT=0x0500 /DWINVER=0x0400 -D_WIN32_IE=0x0400 -DWIN32_LEAN_AND_MEAN=1 -DDEVL=1 -DFPO=1 -DNDEBUG -l 409 ltenh.rc
   c:\PROGRA~2\MICROS~1.4\bin\i386\link.exe  -nologo -merge:.edata=.data -merge:.srdata=.data -merge:.text=.data -merge:.bss=.data -section:.data,re -MERGE:_PAGE=PAGE -MERGE:_TEXT=.text /MACHINE:IA64 -SECTION:INIT,d -OPT:REF -OPT:ICF -IGNORE:4039,4078 -noentry -dll -libpath:c:\PROGRA~2\MICROS~1.4\lib\ia64 -subsystem:native,5.0 -merge:.rdata=.text -PDBPATH:NONE -STACK:0x40000,0x1000 /opt:nowin98 -osversion:4.0 -version:4.0 /release -def:ltenh.def ltenh.res ltenh.obj
   ```
+
+Interestingly, base address, which Igor mentioned in his post, is not supplied. Does that mean that it doesn't really matter?
