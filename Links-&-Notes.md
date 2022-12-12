@@ -8,6 +8,7 @@ I tried to organize them somewhat, but essentially they're just a dump of the li
   * If you're curious, the 2007 version of MSKLC can still be downloaded from [MajorGeeks](https://m.majorgeeks.com/files/details/microsoft_keyboard_layout_creator.html)
   * And the older 1.3 release can be downloaded from [Andrzej Wijas' website](http://lang.awijas.pl/misc.html).
   * [MSKLC Guide](https://msklc-guide.github.io/)
+  * [Updated command lines](MSKLC-1.4-layout-build-arguments) used by MSKLC 1.4
 * [Visual Studio download page](https://visualstudio.microsoft.com/downloads/) has all supported versions of VS, but they're all HUGE and I don't like that at all.
   * Stackoverflow thread about [avoiding the Visual Studio bloat](https://stackoverflow.com/questions/22290501/can-i-download-the-visual-c-command-line-compiler-without-visual-studio) and downloading just the compiler (spoiler alert: doesn't really seem possible with latest versions of VS).
   * [A potential workaround mentioned in the thread above](http://mazonka.blogspot.com/2009/01/how-i-made-new-microsoft-c-compiler.html).
