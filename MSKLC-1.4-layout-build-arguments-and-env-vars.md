@@ -99,7 +99,6 @@ Just like [Igor Levicki](https://levicki.net/articles/2006/09/29/HOWTO_Build_key
     PROCESSOR_ARCHITECTURE=x86
     PROCESSOR_ARCHITEW6432=ARM64
     ProgramFiles=C:\Program Files (x86)
-
     ```
     - Only for `link.exe` (in addition to the above):
       ```
