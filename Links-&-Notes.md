@@ -8,7 +8,7 @@ I tried to organize them somewhat, but essentially they're just a dump of the li
   * If you're curious, the 2007 version of MSKLC can still be downloaded from [MajorGeeks](https://m.majorgeeks.com/files/details/microsoft_keyboard_layout_creator.html)
   * And the older 1.3 release can be downloaded from [Andrzej Wijas' website](http://lang.awijas.pl/misc.html).
   * [MSKLC Guide](https://msklc-guide.github.io/)
-  * [Updated command lines](MSKLC-1.4-layout-build-arguments) used by MSKLC 1.4
+  * [Commands and arguments](MSKLC-1.4-layout-build-arguments) used by MSKLC 1.4 to build the layouts
 * [Visual Studio download page](https://visualstudio.microsoft.com/downloads/) has all supported versions of VS, but they're all HUGE and I don't like that at all.
   * Although there is a separate download of "Build Tools for Visual Studio" available on the same page. Maybe that one is smaller.
   * Stackoverflow thread about [avoiding the Visual Studio bloat](https://stackoverflow.com/questions/22290501/can-i-download-the-visual-c-command-line-compiler-without-visual-studio) and downloading just the compiler (spoiler alert: doesn't really seem possible with latest versions of VS).
@@ -21,7 +21,7 @@ I tried to organize them somewhat, but essentially they're just a dump of the li
   * [MinGW-w64](https://www.mingw-w64.org/), [MSYS2](https://www.msys2.org/), etc.?
 * [ReactOS Keyboard layouts](https://github.com/reactos/reactos/tree/master/dll/keyboard) seem to be built using CMake AND support using non-Microsoft toolchain! ReactOS people also have an [incomplete reimplementation of kbd(u)tool](https://github.com/reactos/reactos/tree/master/sdk/tools/kbdtool) in their repository, which should really help wean off the MSKLC distribution (assuming somebody bothers to implement the pieces that are missing in it).
 * [Igor Levicki's blog post about building keyboard layouts for amd64](https://levicki.net/articles/2006/09/29/HOWTO_Build_keyboard_layouts_for_Windows_x64.php) explains how MSKLC's kbdutool works/what it does.  Should be useful if you want to overcome some MSKLC's limitations in your layout, and/or just build C source files instead of klc ones.
-* [Davide Beatrici's PR which illustrates one could eploy CMake for building layouts](https://github.com/thomasfaingnaert/win-us-intl-altgr/pull/6/files) as well as how KLI (see below) should be used.
+* [Davide Beatrici's PR which illustrates one could employ CMake for building layouts](https://github.com/thomasfaingnaert/win-us-intl-altgr/pull/6/files) as well as how KLI (see below) should be used.
 * Roland Kaufmann has been building his [Programmer Dvorak](https://www.kaufmann.no/roland/dvorak/) layout in a completely custom way since before MSKLC was released. He does use Microsoft's developer kits for building, but his makefile and other infrastructure files can certainly be useful as examples to learn and copy from. As a sidenote, Roland is actually the person who told me how I could override how numeric keypad works outside of MSKLC (which resulted in two extra variations of my layout (the ones with the `fn` suffix)).
 * [Michael Scott Kaplan's blog archive](http://archives.miloush.net/michkap/archive/) has a lot of internal knowledge about MSKLC (he was its author) and keyboard layouts in Windows in general. Alternative archive on GitHub [here](https://github.com/therealdreg/MSKLC-Michael-Scott-Kaplan-blog).
 * My notes on [keyboard layouts in ARM64 Windows](Keyboard-layouts-on-ARM64-Windows)
