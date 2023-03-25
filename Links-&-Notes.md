@@ -62,7 +62,7 @@ and here's one for my custom layout:
 
 ![custom layout](https://user-images.githubusercontent.com/2812673/153772606-ca041da8-3c99-4a84-9f57-099ef9480fe2.png)
 
-As you can see, the MSKLC installer adds some extra keys (`Custom *` and `Layout Product Code`). I'm not sure they are necessary though.
+MSKLC installer adds some extra keys (`Custom Language Display Name`, `Custom Language Name` and `Layout Product Code`). I'm not sure what the purpose of the two `Custom *` entries is, but the `Layout Product Code` entry seems to be required and used by the (un)installer's `CA02`, `CA03` and `CA04` custom actions, which are passed no custom action data during (un)installation.
 
 As can also be seen in the screenshot, subkey names for custom layouts registered by the `KbdMsi` installer custom action start with `a000****` and grow upwards in the same fashion the stock ones do (last four characters indicate the language/locale, and the first four must be unique for each layout within that locale).
 
