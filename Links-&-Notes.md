@@ -2,6 +2,10 @@ This page holds various links which may be of interest to anyone who wants to de
 
 I tried to organize them somewhat, but essentially they're just a dump of the list of my currently opened browser tabs, so some of them might be less relevant than others.
 
+## Generic
+
+* [Keyboard Layout Info](https://kbdlayout.info/) has information about all Windows layouts, and some extra.
+
 ## Building layouts
 
 * [MSKLC 1.4 download page](https://www.microsoft.com/en-us/download/details.aspx?id=102134). Curiously, while this version was originally released in 2007, Microsoft seems to have updated it silently in 2020, because that's when most installed files are "last edited" and signed (perhaps re-signing them was the only change though).
