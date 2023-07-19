@@ -21,6 +21,11 @@ For comparison, here's what `file` says the layout files produced by MSKLC:
 ./ltenh/wow64/ltenh.dll: PE32 executable (DLL) (native) Intel 80386, for MS Windows
 ```
 
-Quite unexpectedly, just placing the ARM64 layout DLL file under `System32` makes it possible to use that layout in the following applications I've tried, each targeting a different CPU: Windows Notepad (native ARM64), AkelPad (ARM32 build), Notepad2 (X86 and AMD64 builds). With it all working fine as-is, I'm quite unsure why Microsoft installs its own layouts for all three architectures, unless its for apps like MSKLC to work, which (presumably) talk to these DLLs directly.
+Quite unexpectedly, just placing the ARM64 layout DLL file under `System32` makes it possible to use that layout in the following applications I've tried, each targeting a different CPU: 
+- Windows Notepad (**native ARM64**)
+- AkelPad (**ARM32 build**)
+- Notepad2 (**X86 and AMD64 builds**)
+
+With it all working fine as-is, I'm quite unsure why Microsoft installs its own layouts for all three architectures, unless its for apps like MSKLC to work, which (presumably) talk to these DLLs directly.
 
 On the other hand, I couldn't see my layout in MSKLC's Load Existing Layout window – regardless of whether I had only the ARM64 DLL or all three of them in place.
