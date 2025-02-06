@@ -28,6 +28,7 @@ I tried to organize them somewhat, but essentially they're just a dump of the li
 * [Davide Beatrici's PR which illustrates one could employ CMake for building layouts](https://github.com/thomasfaingnaert/win-us-intl-altgr/pull/6/files) as well as how KLI (see below) should be used.
 * Roland Kaufmann has been building his [Programmer Dvorak](https://www.kaufmann.no/roland/dvorak/) layout in a completely custom way since before MSKLC was released. He does use Microsoft's developer kits for building, but his makefile and other infrastructure files can certainly be useful as examples to learn and copy from. As a sidenote, Roland is actually the person who told me how I could override how numeric keypad works outside of MSKLC (which resulted in two extra variations of my layout (the ones with the `fn` suffix)).
 * [Michael Scott Kaplan's blog archive](http://archives.miloush.net/michkap/archive/) has a lot of internal knowledge about MSKLC (he was its author) and keyboard layouts in Windows in general. Alternative archive on GitHub [here](https://github.com/therealdreg/MSKLC-Michael-Scott-Kaplan-blog).
+  * Extra mention: [Defining chained dead keys in `*.klc` files](http://archives.miloush.net/michkap/archive/2011/04/16/10154700.html)
 * My notes on [keyboard layouts in ARM64 Windows](Keyboard-layouts-on-ARM64-Windows)
 
 ## Installing layouts
