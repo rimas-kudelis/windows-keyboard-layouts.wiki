@@ -27,8 +27,10 @@ I tried to organize them somewhat, but essentially they're just a dump of the li
 * [Igor Levicki's blog post about building keyboard layouts for amd64](https://levicki.net/articles/2006/09/29/HOWTO_Build_keyboard_layouts_for_Windows_x64.php) explains how MSKLC's kbdutool works/what it does.  Should be useful if you want to overcome some MSKLC's limitations in your layout, and/or just build C source files instead of klc ones.
 * [Davide Beatrici's PR which illustrates one could employ CMake for building layouts](https://github.com/thomasfaingnaert/win-us-intl-altgr/pull/6/files) as well as how KLI (see below) should be used.
 * Roland Kaufmann has been building his [Programmer Dvorak](https://www.kaufmann.no/roland/dvorak/) layout in a completely custom way since before MSKLC was released. He does use Microsoft's developer kits for building, but his makefile and other infrastructure files can certainly be useful as examples to learn and copy from. As a sidenote, Roland is actually the person who told me how I could override how numeric keypad works outside of MSKLC (which resulted in two extra variations of my layout (the ones with the `fn` suffix)).
-* [Michael Scott Kaplan's blog archive](http://archives.miloush.net/michkap/archive/) has a lot of internal knowledge about MSKLC (he was its author) and keyboard layouts in Windows in general. Alternative archive on GitHub [here](https://github.com/therealdreg/MSKLC-Michael-Scott-Kaplan-blog).
-  * Special mention: [Defining chained dead keys in `*.klc` files](http://archives.miloush.net/michkap/archive/2011/04/16/10154700.html)
+* It seems that the [Optimized AZERTY layout for Windows is being compiled by a GitHub runner!](https://github.com/springcomp/optimized-azerty-win/wiki/Build-overview)
+* [Michael Scott Kaplan's blog archive](http://archives.miloush.net/michkap/archive/) has a lot of internal knowledge about MSKLC (he was its author) and keyboard layouts in Windows in general. Alternative archive on GitHub [here](https://github.com/therealdreg/MSKLC-Michael-Scott-Kaplan-blog). Special mentions:
+  * [Defining chained dead keys in `*.klc` files](http://archives.miloush.net/michkap/archive/2011/04/16/10154700.html)
+  * [Overriding at least some default keys in `*.klc` seems possible](http://archives.miloush.net/michkap/archive/2008/10/27/9018025.html)
 * My notes on [keyboard layouts in ARM64 Windows](Keyboard-layouts-on-ARM64-Windows)
 
 ## Installing layouts
